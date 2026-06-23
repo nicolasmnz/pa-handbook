@@ -256,10 +256,8 @@
   let alineacion = if is-odd { right } else { left }
   let desplazamiento = if is-odd { outer-note-dx } else { -outer-note-dx }
 
-  place(
-    alineacion,
-    dx: desplazamiento,
-    block(
+  place(alineacion, dx: desplazamiento)[
+    #block(
       width: outer-note-width,
       inset: (
         left: outer-note-left-inset,
@@ -267,9 +265,24 @@
         top: 0.25cm,
         bottom: 0.25cm,
       ),
-      text(size: 8.5pt, fill: luma(90), font: "Linux Biolinum O")[#content],
-    ),
-  )
+    )[
+      #set text(
+        size: 8.5pt,
+        fill: luma(90),
+        font: "Linux Biolinum O",
+      )
+
+      #set par(
+        justify: false,
+        leading: 0.75em,
+        spacing: 1.8em,
+      )
+
+      #align(left)[
+        #content
+      ]
+    ]
+  ]
 }
 
 // Caja lateral tipo "Objetivos de aprendizaje".
@@ -314,4 +327,30 @@
     #body
   ]
   pagebreak()
+}
+
+#let tabla-estilo(columns: 2, ..cells) = {
+  show table.cell.where(y: 0): set text(
+    fill: white,
+    weight: "bold",
+    font: "Linux Biolinum O",
+  )
+
+  table(
+    columns: columns,
+    inset: 7pt,
+    stroke: 0.4pt + luma(180),
+
+    fill: (x, y) => {
+      if y == 0 {
+        brand-blue
+      } else if calc.rem(y, 2) == 0 {
+        soft-blue
+      } else {
+        none
+      }
+    },
+
+    ..cells,
+  )
 }

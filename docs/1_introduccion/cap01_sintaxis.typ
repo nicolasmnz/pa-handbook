@@ -1,4 +1,4 @@
-#import "/template.typ": margin-note
+#import "/template.typ": margin-note, tabla-estilo
 #import "/utils.typ": ide, terminal
 
 == Sintaxis, Tipos Estáticos y Operadores
@@ -72,6 +72,7 @@ Un programa sencillo presenta, generalmente, este aspecto:
 ]
 
 #margin-note[
+  #v(-1em)
   De ahora en adelante, todo texto comrpendido entre llaves `{}` recibe el nombre de _bloque_.
 ]
 
@@ -160,3 +161,106 @@ También es posible declarar e inicializar la variable en la misma línea. De he
 ]
 
 ==== Salida de datos
+
+En `Python`, mostrar información en pantala es relativamente sencillo, solo es necesario ocupar la función `print()`. El intérprete se encargará de deducir el tipo de dato de la variable a imprimir y transformarlo en texto de forma automáticamente.
+#ide(nombre: "out.py")[
+  ```python
+  var = 20125
+
+  print("El codigo de la asignatura es", var)
+  ```
+]
+
+En cambio, en `C` la función de salida estándar `printf()` (*print f*\ormatted o impresión con formato) de la librería `<stdio.h>` (necesaria de incluir para poder ocupar esta y otras funciones), no analiza el tipo de dato en tiempo de ejecución. `C` *exige al programador que indique explicitamente cómo interpretar los bytes de la memoria* mediante el uso de especificadores de formato.
+
+#pagebreak()
+#margin-note[
+  #v(8em)
+  El símbolo `\n` representa un salto de línea en código ASCII. `Python` lo incluye de forma invisible al final de cada `print()`, pero en `C` se debe escribir de manera explícita si quieres que haya un salto de línea.
+]
+#ide(nombre: "out.c")[
+  ```c
+  #include <stdio.h>
+
+  int main() {
+    int var = 20125;
+
+    printf("El codigo de la asignatura es %d\n", var);
+
+    return 0;
+  }
+  ```
+]
+
+Como puedes observar, la estructura de `printf` se compone de un texto entre comillas que funciona como una plantilla. Dentro de esta plantilla, dejamos "anclajes" o marcadores de posición utilizando el símbolo `%` seguido de una letra que determina el tipo de dato.
+
+Para que esto no parezca una lista arbitraria de códigos secretos, míralo desde la perspectiva de la memoria: como `C` no deduce los tipos al vuelo, necesita que le indiques explícitamente con qué "lente" debe mirar los bytes de cada variable.
+
+Aquí tienes la guía de referencia para saber qué marcador elegir según lo que necesites mostrar:
+
+#tabla-estilo(
+  columns: (1fr, 1fr, 2.5fr),
+  [Tipo en C],
+  [Marcador],
+  [Cuándo ocuparlo],
+  [`int`],
+  [`%d`],
+  [Para números enteros (positivos o negativos) sin decimales.],
+  [`float`],
+  [`%f`],
+  [Para números reales con punto decimal (precisión simple).],
+  [`char`],
+  [`%c`],
+  [Para representar un único carácter individual (ej. `'A'`).],
+  [`char[]`],
+  [`%s`],
+  [Para texto completo o cadenas de caracteres (el símil de `str`).],
+)
+
+Es fundamental recordar que `printf` es estrictamente posicional. El primer marcador que coloques dentro de las comillas se reemplazará con la primera variable que listes después de la coma, el segundo con la segunda, y así sucesivamente. Si alteras el orden o equivocas el marcador, el compilador interpretará los bytes de forma errónea, mostrando datos completamente distorsionados en la pantalla.
+
+#pagebreak()
+
+Si necesitas imprimir múltiples variables en una misma línea, simplemente añade los marcadores en el orden correspondiente dentro del texto y pasa las variables separadas por comas al final de la función:
+#margin-note[
+  #v(5em)
+  Al escribir %.2f, le estás ordenando a printf que limite la representación visual del número flotante a únicamente dos dígitos decimales, redondeando el último valor de ser necesario.
+
+  El dato original en la variable no se altera.
+]
+#ide(nombre: "format.c")[
+  ```c
+  #include <stdio.h>
+
+  int main() {
+      int edad = 20;
+      double promedio = 67.153;
+
+      // Impresión múltiple en una sola línea
+      printf("Edad: %d | Promedio: %f\n", edad, promedio);
+
+      // Controlando la cantidad de decimales a mostrar
+      printf("Promedio redondeado: %.2f\n", promedio);
+
+      return 0;
+  }
+  ```
+]
+#terminal(
+  ("gcc format.c -o format", "./format"),
+  salida: ("Edad: 20 | Promedio: 67.153", "Promedio redondeado: 67.15"),
+)
+
+==== Operadores y el peligro de la división en C
+
+==== Conversión de tipos (_Casting_)
+
+==== Entrada de datos
+
+==== Condicionales
+
+==== Bucles
+
+==== Librerías
+
+==== Comentarios

@@ -15,12 +15,13 @@ PA-HANDBOOK/
 └── docs/
     ├── 00_prefacio/
     │   ├── mod.typ
-    │   └── prefacio.typ       # El salto de la Serpiente a la Máquina
+    │   └── prefacio.typ
     │
     ├── 01_aterrizaje/
     │   ├── mod.typ            # Enrutador de la Parte I
-    │   ├── cap1_arquitectura.typ
-    │   ├── cap2_sintaxis.typ
+    │   ├── cap00_desde_py_a_c.typ
+    │   ├── cap01_sintaxis.typ
+    │   ├── cap02_arquitectura.typ
     │   ├── cap3_flujo.typ
     │   ├── cap4_funciones.typ
     │   ├── tool_linux.typ     # Caja de Herramientas 1

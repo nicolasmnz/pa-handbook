@@ -1,4 +1,4 @@
-#import "/template.typ": destacar, margin-note, objetivos
+#import "/template.typ": destacar, margin-note, objetivos, tabla-estilo
 #import "/utils.typ": ide, terminal
 
 
@@ -50,7 +50,7 @@ En `Python`, una variable se comporta como un nombre que referencia a un objeto.
 #margin-note[
   En este caso, primero `x` referencia a un objeto de tipo entero, y luego referencia a un objeto de tipo texto. `Python` permite este cambio porque el tipo no está fijado directamente en el nombre `x`, sino en el objeto al que ese nombre apunta en un momento determinado.
 ]
-#ide(nombre: "objetos.py")[
+#ide(nombre: "objects.py")[
   ```python
   x = 10
   print(type(x))
@@ -68,7 +68,7 @@ En `C`, la situación es distinta. Una variable se declara con un tipo específi
   #v(3em)
   Esta instrucción no tiene sentido en `C`, porque `"hola"` no es un entero. El compilador puede detectar este problema antes de que el programa se ejecute.
 ]
-#ide(nombre: "tipos.c")[
+#ide(nombre: "types.c")[
   ```c
   #include <stdio.h>
 
@@ -94,7 +94,7 @@ Así podriamos escribir,
 #margin-note[
   En `C`, el tipo no es un detalle secundario: es parte fundamental de cómo el programa se traduce y se ejecuta.
 
-  #v(10em)
+  #v(8em)
   En C no existe un tipo de dato llamado `string` de forma nativa. Las palabras se manejan como "cadenas" o arreglos de caracteres (`char[]`).
 ]
 #table(
@@ -126,14 +126,6 @@ Así podriamos escribir,
       promedio = 5.8
 
       nombre = "Ana"
-
-
-
-
-
-
-
-
       ```
     ]
   ],
@@ -179,7 +171,9 @@ Con gcc estamos dando la orden de transformar nuestro archivo `.c` en un ejecuta
 
 La ventaja de compilar los programas es que se gana en velocidad de ejecución, ya que cuando el programa se ejecuta está completamente traducido a código de máquina y se ahorra el proceso de "traducción simultánea" que conlleva interpretar un programa. Esto hace que los programas en `C` sean más rápido y que consuman menos memoria.
 
+
 === El cambio mental
+
 Todas las diferencias que se han presentado entre `Python` y `C` apuntan a la misma idea.
 
 #destacar[
@@ -190,46 +184,34 @@ Todas las diferencias que se han presentado entre `Python` y `C` apuntan a la mi
 
 Esto se nota en los tipos, en la compilación, en el manejo de arreglos, en el uso de funciones y, más adelante, en la memoria.
 
-#let tabla-comparacion-python-c = {
-  let soft-blue = rgb("EAF3FA")
-  let brand-blue = rgb("005587")
-  show table.cell.where(y: 0): set text(fill: white, weight: "bold")
-
-  table(
-    columns: (1fr, 1fr),
-    inset: 7pt,
-    stroke: 0.4pt + luma(180),
-    fill: (x, y) => if y == 0 {
-      brand-blue
-    } else if calc.rem(y, 2) == 0 {
-      soft-blue
-    } else {
-      none
-    },
-
-    [Python], [C],
-
-    [Prioriza productividad y facilidad de escritura.], [Prioriza control y cercanía con la máquina.],
-
-    [Permite cambiar el tipo asociado a un nombre durante la ejecución.],
-    [Cada variable se declara con un tipo específico.],
-
-    [Usualmente se ejecuta mediante un intérprete.], [El código fuente se compila para generar un ejecutable.],
-
-    [Administra memoria automáticamente.], [Exige entender mejor cómo se usa la memoria.],
-
-    [Oculta muchos detalles internos.], [Hace visibles varios detalles que antes estaban ocultos.],
-  )
-}
+Por eso, aprender `C` después de `Python`, no debe verse como un paso atrás, sino que estas pasando de unicamente  expresar las soluciones en `Python` a entender como se representan en la arquitectura del procesador.
 
 #pagebreak()
+
 #margin-note[
-  #v(12em)
+  #v(10em)
   La gestión automática de `Python` la realiza un componente del entorno de ejecución llamado *Garbage Collector* (Recolector de Basura). En `C`, no hay recolector: el responsable de limpiar la memoria eres tú
 ]
+#tabla-estilo(
+  columns: (1fr, 1fr),
+  [Python],
+  [C],
 
-#tabla-comparacion-python-c
+  [Prioriza productividad y facilidad de escritura.],
+  [Prioriza control y cercanía con la máquina.],
 
-Por eso, aprender `C` después de `Python`, no debe verse como un paso atrás, sino que estas pasando de unicamente  expresar las soluciones en `Python` a entender como se representan en la arquitectura del procesador.
+  [Permite cambiar el tipo asociado a un nombre durante la ejecución.],
+  [Cada variable se declara con un tipo específico.],
+
+  [Usualmente se ejecuta mediante un intérprete.],
+  [El código fuente se compila para generar un ejecutable.],
+
+  [Administra memoria automáticamente.],
+  [Exige entender mejor cómo se usa la memoria.],
+
+  [Oculta muchos detalles internos.],
+  [Hace visibles varios detalles que antes estaban ocultos.],
+)
+
 
 #v(1em)
