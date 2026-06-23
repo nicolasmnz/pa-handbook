@@ -1,0 +1,162 @@
+#import "/template.typ": margin-note
+#import "/utils.typ": ide, terminal
+
+== Sintaxis, Tipos Estáticos y Operadores
+
+#margin-note[
+  #v(-1em)
+  El procesador no ejecuta `C` o `Python` directamente; solo procesa instrucciones de máquina primitivas (como operaciones aritméticas o accesos a memoria).
+
+  Todo lenguaje funciona como el puente necesario para traducir nuestra lógica al hardware.
+]
+
+
+Como vimos anteriormente, un programa en `C` no se ejecuta directamente desde el código fuente. Primero debe ser compilado, transformado a un ejecutable y luego correr este ejecutable.
+
+Por otra parte, `Python` tiene muchos de los conceptos que maneja `C`, como variables, operaciones aritméticas,comparación de valores, bucles, funciones y salida por pantalla. Pero, en `C` estas ideas tienen reglas más estrictas.
+
+
+En Python, podíamos escribir:
+
+#ide(nombre: "variables.py")[
+  ```python
+  edad = 20
+  promedio = 5.8
+  nombre = "Ana"
+
+  print(edad)
+  print(promedio)
+  print(nombre)
+  ```
+]
+#pagebreak()
+En C, el mismo programa requiere ser más explícito:
+
+#ide(nombre: "variables.c")[
+  ```c
+    #include <stdio.h>
+
+    int main() {
+    int edad = 20;
+    double promedio = 5.8;
+    char nombre[] = "Ana";
+
+    printf("%d\n", edad);
+    printf("%f\n", promedio);
+    printf("%s\n", nombre);
+
+    return 0;
+    }
+  ```
+]
+
+La diferencia no es solo visual. En `C`, cada variable tiene un tipo declarado, y ese tipo determina cómo el compilador debe interpretar la información almacenada en memoria.
+
+=== Traduciendo de Python a C, una guía rápida
+Para desarrollar programas en `C`, no debemos olvidar lo que aprendimos en `Python`. Debemos aprender a traducir nuestros bloques de lógica conocidos a las reglas estrictas que nos exige el compilador.
+
+Un programa sencillo presenta, generalmente, este aspecto:
+#ide(nombre: "simple_program.c")[
+  ```c
+  #include <stdio.h>
+
+  // Posiblemente otros #include
+
+  int main() {
+
+    // Programa principal
+
+    return 0;
+  }
+  ```
+]
+
+#margin-note[
+  De ahora en adelante, todo texto comrpendido entre llaves `{}` recibe el nombre de _bloque_.
+]
+
+En esta estructura se distinguen dos zonas: una inicia, donde cada linea comienza por `#include`(equivalente a `import` de python), y una segunda que empieza con una linea `int main()` que comprende las instrucciones del programa principal más la linea `return 0;`, encerradas todas entre llaves `{}`.
+
+- `#include <stdio.h>` : `C` nace "vacío" para no desperdiciar memoria. Si vas a usar la pantalla (printf) o el teclado, debes incluir la librería estándar de entrada y salida (standard input/output).
+
+- `int main() { ... }` : Es la puerta de entrada principal que el sistema operativo busca para ejecutar tu programa. Todo lo que deba correr tiene que estar entre sus llaves {}.
+
+- `return 0;` : Le avisa al sistema operativo que el programa terminó de ejecutarse correctamente y sin errores.
+
+#v(1em)
+
+#margin-note[
+  Ya que has adquerido la practica de indentar los programas gracias a la disciplina impuesta por `Python`, siguela siempre, incluso cuando programes en `C`.
+
+  Esta disciplina es lo que diferencia de un programador promedio de un buen programador.
+]
+Al venir de `Python`, estás acostumbrado a dos hábitos de escritura disciplinados: cada instrucción ocupa una sola línea (delimitada por un salto de línea) y los bloques de código se determinan mediante la indentación.
+
+Para poder indicar el término de una instrucción y un bloque de código en C, se deben seguir normas estrictas que el compilador (`gcc`) castigará si ignoras:
+
+- El punto y coma (`;`) : Al compilador no le importan los saltos de línea ni los espacios en blanco. Para C, una instrucción termina únicamente cuando encuentra un `;`. Olvidarlo es el error más común tanto para principiantes como para los no tan principiantes.
+
+- Las llaves (`{}`) :  La indentación es solo estética en C (sirve para que los humanos lean de mejor forma el código). Al compilador solo le importan las llaves `{} `para saber dónde empieza y dónde termina un bloque de lógica.
+
+==== Variables
+
+En `Python`, las variables son etiquetas dinamicas que apuntan a un objeto en memoria. En `C`, una variable es una *reserva explícita de espacio físico en la memoria*, lo que nos obliga a definir su tipo antes de poder usarla, para que el compilador, sepa que es lo que se guardo en memoria al momento de utilizarla despues.
+
+#margin-note[
+  #v(8em)
+  La declaración le avisa al compilador: "Reserva espacio en la memoria porque voy a guardar un dato aquí más adelante".
+
+  Si te fijas, lo que en Python toma 2 líneas, en C requiere de 14 líneas. Aquí se hace evidente el propósito de cada diseño: Python prioriza la velocidad de escritura, mientras que C te entrega el control total de los recursos.
+]
+
+#table(
+  columns: (1fr, 1fr),
+  stroke: none,
+
+  [#ide(nombre: "variables.py")[
+    ```python
+    edad = 20
+    promedio = 67.1
+    ```
+  ]],
+  [#ide(nombre: "variables.c")[
+      ```c
+      #include <stdio.h>
+
+      int main() {
+        // Declaracion
+        int edad;
+        double promedio;
+
+        // Asignacion
+        edad = 20;
+        promedio = 67.1;
+
+        return 0;
+      }
+      ```
+    ]
+  ],
+)
+
+
+Toda variable debe debe declararse antes de ser usada. La declaración de las variables consiste en escribir el nonmbre de su tipo (`int` para enteros y `double` para decimales) seguida del identificador (nombre) de la variable y un punto y coma.
+
+La asignacion de C es similar a la asignacion de `Python`, a mano izquierda del simbolo (`=`) se indica la variable a la que se va asignar el valor de la expresion que hay a mano derecha.
+
+También es posible declarar e inicializar la variable en la misma línea. De hecho, esta es la práctica más recomendada en `C`, ya que evita que la variable contenga "valores basura" (datos aleatorios remanentes en la memoria) antes de su uso.
+
+#ide(nombre: "declaration-assignment.c")[
+  ```c
+  #include <stdio.h>
+
+  int main() {
+    int edad = 20;
+    double promedio = 67.1;
+
+    return 0;
+  }
+  ```
+]
+
+==== Salida de datos

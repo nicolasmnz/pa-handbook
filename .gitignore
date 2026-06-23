@@ -1,0 +1,7 @@
+/*.pdf
+node_modules/
+.venv/
+*.out
+*.o
+.DS_Store
+*.txt
