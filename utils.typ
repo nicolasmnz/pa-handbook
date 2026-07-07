@@ -1,6 +1,10 @@
 // funciona para hacer los componentes que reutilizare en todo el libro
 #import "@preview/showybox:2.0.3": showybox
 
+#let brand-blue = rgb("005587")
+#let chapter = rgb("000")
+#let soft-blue = rgb("EAF3FA")
+
 
 // Función para cambiar el color de un SVG (adaptada para Lucide/currentColor)
 #let colored-svg(path, color) = {
@@ -106,3 +110,29 @@
   ),
   contenido,
 )
+
+#let tabla-estilo(columns: 2, ..cells) = {
+  show table.cell.where(y: 0): set text(
+    fill: white,
+    weight: "bold",
+    font: "Linux Biolinum O",
+  )
+
+  table(
+    columns: columns,
+    inset: 7pt,
+    stroke: 0.4pt + luma(180),
+
+    fill: (x, y) => {
+      if y == 0 {
+        brand-blue
+      } else if calc.rem(y, 2) == 0 {
+        soft-blue
+      } else {
+        none
+      }
+    },
+
+    ..cells,
+  )
+}

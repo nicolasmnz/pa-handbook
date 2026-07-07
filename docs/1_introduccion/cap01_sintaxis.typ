@@ -1,5 +1,5 @@
-#import "/template.typ": margin-note, tabla-estilo
-#import "/utils.typ": ide, terminal
+#import "/template.typ": margin-note
+#import "/utils.typ": ide, tabla-estilo, terminal
 
 == Sintaxis, Tipos Estáticos y Operadores
 
@@ -73,24 +73,20 @@ Un programa sencillo presenta, generalmente, este aspecto:
 
 #margin-note[
   #v(-1em)
-  De ahora en adelante, todo texto comrpendido entre llaves `{}` recibe el nombre de _bloque_.
+  De ahora en adelante, todo texto comprendido entre llaves `{}` recibe el nombre de _bloque_.
 ]
 
-En esta estructura se distinguen dos zonas: una inicia, donde cada linea comienza por `#include`(equivalente a `import` de python), y una segunda que empieza con una linea `int main()` que comprende las instrucciones del programa principal más la linea `return 0;`, encerradas todas entre llaves `{}`.
+En esta estructura se distinguen dos zonas: una inicia, donde cada linea comienza por `#include`, y una segunda que empieza con una linea `int main()` que comprende las instrucciones del programa principal más la linea `return 0;`, encerradas todas entre llaves `{}`.
 
-- `#include <stdio.h>` : `C` nace "vacío" para no desperdiciar memoria. Si vas a usar la pantalla (printf) o el teclado, debes incluir la librería estándar de entrada y salida (standard input/output).
+- `#include <stdio.h>` : `C` no incorpora automáticamente todas las funciones de biblioteca en cada archivo.. Si vas a usar la pantalla (printf) o el teclado, debes incluir la librería estándar de entrada y salida (standard input/output). Es muy parecido a la instrucción `import` de `Python`.
 
-- `int main() { ... }` : Es la puerta de entrada principal que el sistema operativo busca para ejecutar tu programa. Todo lo que deba correr tiene que estar entre sus llaves {}.
+- `int main() { ... }` : Es la puerta de entrada principal que el sistema operativo busca para ejecutar tu programa. Todo lo que deba correr tiene que estar entre sus llaves `{}`.
 
 - `return 0;` : Le avisa al sistema operativo que el programa terminó de ejecutarse correctamente y sin errores.
 
 #v(1em)
 
-#margin-note[
-  Ya que has adquerido la practica de indentar los programas gracias a la disciplina impuesta por `Python`, siguela siempre, incluso cuando programes en `C`.
 
-  Esta disciplina es lo que diferencia de un programador promedio de un buen programador.
-]
 Al venir de `Python`, estás acostumbrado a dos hábitos de escritura disciplinados: cada instrucción ocupa una sola línea (delimitada por un salto de línea) y los bloques de código se determinan mediante la indentación.
 
 Para poder indicar el término de una instrucción y un bloque de código en C, se deben seguir normas estrictas que el compilador (`gcc`) castigará si ignoras:
@@ -101,7 +97,7 @@ Para poder indicar el término de una instrucción y un bloque de código en C, 
 
 ==== Variables
 
-En `Python`, las variables son etiquetas dinamicas que apuntan a un objeto en memoria. En `C`, una variable es una *reserva explícita de espacio físico en la memoria*, lo que nos obliga a definir su tipo antes de poder usarla, para que el compilador, sepa que es lo que se guardo en memoria al momento de utilizarla despues.
+En `Python`, las variables son etiquetas dinamicas que apuntan a un objeto en memoria. En `C`, una variable es una *reserva explícita de espacio físico en la memoria*, lo que nos obliga a definir su tipo antes de poder usarla, para que el compilador, sepa que es lo que se guardo en memoria al momento de utilizarla después.
 
 #margin-note[
   #v(8em)
@@ -141,7 +137,7 @@ En `Python`, las variables son etiquetas dinamicas que apuntan a un objeto en me
 )
 
 
-Toda variable debe debe declararse antes de ser usada. La declaración de las variables consiste en escribir el nonmbre de su tipo (`int` para enteros y `double` para decimales) seguida del identificador (nombre) de la variable y un punto y coma.
+Toda variable debe declararse antes de ser usada. La declaración de las variables consiste en escribir el nonmbre de su tipo (`int` para enteros y `double` para decimales) seguida del identificador (nombre) de la variable y un punto y coma.
 
 La asignacion de C es similar a la asignacion de `Python`, a mano izquierda del simbolo (`=`) se indica la variable a la que se va asignar el valor de la expresion que hay a mano derecha.
 
@@ -162,7 +158,7 @@ También es posible declarar e inicializar la variable en la misma línea. De he
 
 ==== Salida de datos
 
-En `Python`, mostrar información en pantala es relativamente sencillo, solo es necesario ocupar la función `print()`. El intérprete se encargará de deducir el tipo de dato de la variable a imprimir y transformarlo en texto de forma automáticamente.
+En `Python`, mostrar información en pantalla es relativamente sencillo, solo es necesario ocupar la función `print()`. El intérprete se encargará de deducir el tipo de dato de la variable a imprimir y transformarlo en texto de forma automáticamente.
 #ide(nombre: "out.py")[
   ```python
   var = 20125
@@ -170,8 +166,8 @@ En `Python`, mostrar información en pantala es relativamente sencillo, solo es 
   print("El codigo de la asignatura es", var)
   ```
 ]
-
-En cambio, en `C` la función de salida estándar `printf()` (*print f*\ormatted o impresión con formato) de la librería `<stdio.h>` (necesaria de incluir para poder ocupar esta y otras funciones), no analiza el tipo de dato en tiempo de ejecución. `C` *exige al programador que indique explicitamente cómo interpretar los bytes de la memoria* mediante el uso de especificadores de formato.
+#v(2em)
+En cambio, en `C` la función de salida estándar `printf()` (*print f*\ormatted o impresión con formato) de la librería `<stdio.h>` (necesaria de incluir para poder ocupar esta y otras funciones), no analiza el tipo de dato en tiempo de ejecución. `C` *exige al programador que indique explícitamente cómo interpretar los bytes de la memoria* mediante el uso de especificadores de formato.
 
 #pagebreak()
 #margin-note[
@@ -194,7 +190,7 @@ En cambio, en `C` la función de salida estándar `printf()` (*print f*\ormatted
 
 Como puedes observar, la estructura de `printf` se compone de un texto entre comillas que funciona como una plantilla. Dentro de esta plantilla, dejamos "anclajes" o marcadores de posición utilizando el símbolo `%` seguido de una letra que determina el tipo de dato.
 
-Para que esto no parezca una lista arbitraria de códigos secretos, míralo desde la perspectiva de la memoria: como `C` no deduce los tipos al vuelo, necesita que le indiques explícitamente con qué "lente" debe mirar los bytes de cada variable.
+Esto ayuda a `C`,  pues no deduce los tipos en el momento, sino que necesita que le indiques explícitamente con qué "lente" debe mirar los bytes de cada variable.
 
 Aquí tienes la guía de referencia para saber qué marcador elegir según lo que necesites mostrar:
 
@@ -211,7 +207,7 @@ Aquí tienes la guía de referencia para saber qué marcador elegir según lo qu
   [Para números reales con punto decimal (precisión simple).],
   [`char`],
   [`%c`],
-  [Para representar un único carácter individual (ej. `'A'`).],
+  [Para representar un único carácter individual (ej. `'a'`).],
   [`char[]`],
   [`%s`],
   [Para texto completo o cadenas de caracteres (el símil de `str`).],
@@ -224,7 +220,7 @@ Es fundamental recordar que `printf` es estrictamente posicional. El primer marc
 Si necesitas imprimir múltiples variables en una misma línea, simplemente añade los marcadores en el orden correspondiente dentro del texto y pasa las variables separadas por comas al final de la función:
 #margin-note[
   #v(5em)
-  Al escribir %.2f, le estás ordenando a printf que limite la representación visual del número flotante a únicamente dos dígitos decimales, redondeando el último valor de ser necesario.
+  Al escribir `%.2f`, le estás ordenando a printf que limite la representación visual del número flotante a únicamente dos dígitos decimales, redondeando el último valor de ser necesario.
 
   El dato original en la variable no se altera.
 ]
@@ -251,13 +247,52 @@ Si necesitas imprimir múltiples variables en una misma línea, simplemente aña
   salida: ("Edad: 20 | Promedio: 67.153", "Promedio redondeado: 67.15"),
 )
 
-==== Operadores y el peligro de la división en C
+#pagebreak()
+==== Operadores en C
+
+`C` comparte muchos de los símbolos que representan a los operadores de `Python`. Aunque existen algunos operadores que probablemente no conoces como operadores de bits, el operador condicional (ternario) o los de incremento/decremento.
+
+- *Operadores aritméticos*: `C` respeta los niveles de precedencia y asociatividad dictados por el cuerpo de los números reales, al igual que `Python`.
+
+#margin-note[
+  La suma y resta también operan con direcciones de memoria (aritmética de punteros), concepto clave que estudiaremos más adelante.
+]
+#tabla-estilo(
+  columns: (0.45fr, 1.65fr, 0.75fr),
+  [Operador],
+  [Significado],
+  [Ejemplo],
+  [`+`],
+  [Suma],
+  [`a + b`],
+  [`-`],
+  [Resta],
+  [`a - b`],
+  [`*`],
+  [Multiplicación],
+  [`a * b`],
+  [`/`],
+  [División],
+  [`a / b`],
+  [`%`],
+  [Módulo o resto de una división],
+  [`a % b`],
+)
+
+Los operadores aritméticos solo funcionan con datos numéricos. No es posible, por ejemplo, concatenar cadenas con el operador (cosa que sí podíamos hacer en `Python`).  Aunque, en `C` sí es posible utilizar la suma o la resta con variables o valores de tipo `char`. Esto ocurre porque, la máquina procesa los caracteres utilizando sus valores numéricos en la tabla ASCII. Por ejemplo, la expresión `'a' + 1` dará como resultado el carácter `'b'`.
+Ojo: escribir `"a" + 1` (con comillas dobles) sí compila, pero no concatena; realiza una operación avanzada con la dirección de memoria que romperá la lógica de tu programa.
+
+#margin-note[
+  #v(-2em)
+  En `C`, `int / int` ejecuta una división entera. Para obtener decimales, al menos un operando debe ser real (`float` o `double`) (ej. `5.0 / 2`).
+]
+Uno de los errores más comunes al venir desde Python es olvidar que en `C` la división entre enteros descarta por completo la parte decimal, sin importar que guardes el resultado en una variable de tipo `double`.
+
+==== Condicionales
 
 ==== Conversión de tipos (_Casting_)
 
 ==== Entrada de datos
-
-==== Condicionales
 
 ==== Bucles
 

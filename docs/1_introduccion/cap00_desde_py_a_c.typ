@@ -1,5 +1,5 @@
-#import "/template.typ": destacar, margin-note, objetivos, tabla-estilo
-#import "/utils.typ": ide, terminal
+#import "/template.typ": destacar, margin-note, objetivos
+#import "/utils.typ": ide, tabla-estilo, terminal
 
 
 
@@ -90,7 +90,7 @@ En `Python`, el tipo de un valor se determina durante la ejecución del programa
 
 En `C`, el tipo de cada variable debe conocerse antes de ejecutar el programa. El compilador usa esa información para revisar si las operaciones tienen sentido. La ventaja de este modelo es que ciertos errores pueden detectarse antes de ejecutar. La desventaja es que el programador debe ser más explícito desde el inicio.
 
-Así podriamos escribir,
+Así podríamos escribir,
 #margin-note[
   En `C`, el tipo no es un detalle secundario: es parte fundamental de cómo el programa se traduce y se ejecuta.
 
@@ -149,18 +149,18 @@ Cuando programamos en `Python`, normalmente escribimos un archivo y lo ejecutamo
   "python3 programa.py",
 )
 
-Desde nuestra perspectiva, parece que el computador entiende Python. Pero eso no es realmente cierto. El procesador no entiende `print`, `if`, `for`, listas ni funciones de `Python`. El procesador solo ejecuta instrucciones de máquina(binario).
+Desde nuestra perspectiva, parece que el computador entiende Python. Pero eso no es realmente cierto. El procesador no entiende `print`, `if`, `for`, listas ni funciones de `Python`. El procesador solo ejecuta instrucciones de máquina (binario).
 
 En `Python`, existe un programa intermedio llamado *Intérprete*. El intérprete es quien actúa como traductor en tiempo real: lee tu archivo `.py` y, línea a línea, le explica al procesador qué debe hacer. Es un "traductor simultáneo"
 
-En `C`, antes de ejecutar el programa, debemos de traducirlo. Es a esta traducción la que llamamos *compilación*. Se toma tu código fuente y se traduce de una sola vez a un lenguaje que el procesador entiende directamente. El resultado es un archivo ejecutable (un binario) que ya no necesita más traducciones.
+En `C`, antes de ejecutar el programa, debemos traducirlo. Es a esta traducción la que llamamos *compilación*. Se toma tu código fuente y se traduce de una sola vez a un lenguaje que el procesador entiende directamente. El resultado es un archivo ejecutable (un binario) que ya no necesita más traducciones.
 
 Para convertir nuestro código de `C` en ese binario ejecutable, usamos una herramienta llamada compilador. El más común en el mundo de Linux/Unix es *`gcc`*,
 
 #margin-note[
   Compilar no es un escribir solo un comando, internamente ocurren varias etapas.
 
-  No es nesario saberlas ahora, pero en cursos posteriores se verán estas etapas en detalle.
+  No es necesario saberlas ahora, pero en cursos posteriores se verán estas etapas en detalle.
 ]
 
 #terminal(
@@ -169,7 +169,7 @@ Para convertir nuestro código de `C` en ese binario ejecutable, usamos una herr
 
 Con gcc estamos dando la orden de transformar nuestro archivo `.c` en un ejecutable llamado `hola`. Al ejecutar `./hola`, ya no hay intérprete, el procesador está leyendo directamente nuestro programa.
 
-La ventaja de compilar los programas es que se gana en velocidad de ejecución, ya que cuando el programa se ejecuta está completamente traducido a código de máquina y se ahorra el proceso de "traducción simultánea" que conlleva interpretar un programa. Esto hace que los programas en `C` sean más rápido y que consuman menos memoria.
+La ventaja de compilar los programas es que se gana en velocidad de ejecución, ya que cuando el programa se ejecuta está completamente traducido a código de máquina y se ahorra el proceso de "traducción simultánea" que conlleva interpretar un programa. Esto hace que los programas en `C` sean más rápidos y que consuman menos memoria.
 
 
 === El cambio mental
@@ -184,7 +184,7 @@ Todas las diferencias que se han presentado entre `Python` y `C` apuntan a la mi
 
 Esto se nota en los tipos, en la compilación, en el manejo de arreglos, en el uso de funciones y, más adelante, en la memoria.
 
-Por eso, aprender `C` después de `Python`, no debe verse como un paso atrás, sino que estas pasando de unicamente  expresar las soluciones en `Python` a entender como se representan en la arquitectura del procesador.
+Por eso, aprender `C` después de `Python`, no debe verse como un paso atrás, sino que estás pasando de únicamente  expresar las soluciones en `Python` a entender como se representan en la arquitectura del procesador.
 
 #pagebreak()
 
