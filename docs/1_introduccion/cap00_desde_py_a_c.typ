@@ -1,5 +1,5 @@
 #import "/template.typ": destacar, margin-note, objetivos
-#import "/utils.typ": ide, tabla-estilo, terminal
+#import "/utils.typ": advertencia, ide, tabla-estilo, terminal
 
 
 
@@ -62,12 +62,7 @@ En `Python`, una variable se comporta como un nombre que referencia a un objeto.
 
 #v(1em)
 En `C`, la situación es distinta. Una variable se declara con un tipo específico, y ese tipo define cómo debe interpretarse el contenido almacenado en memoria.
-#margin-note[
-  Aquí `x` es una variable de tipo `int`. Eso significa que el compilador reservará espacio para guardar un entero y tratará el contenido de esa variable como un número entero.
 
-  #v(3em)
-  Esta instrucción no tiene sentido en `C`, porque `"hola"` no es un entero. El compilador puede detectar este problema antes de que el programa se ejecute.
-]
 #ide(nombre: "types.c")[
   ```c
   #include <stdio.h>
@@ -82,6 +77,19 @@ En `C`, la situación es distinta. Una variable se declara con un tipo específi
   }
   ```
 ]
+#pagebreak()
+#advertencia(title: "Advertencia: el tipo de una variable no cambia")[
+
+  En `C`, si una variable fue declarada como `int`, el compilador la tratará como un entero durante toda su vida.
+
+  ```c
+  int x = 10;
+  x = "hola"; // incorrecto
+  ```
+
+  Esto no significa que `C` sea menos capaz que Python; significa que exige que el tipo del dato sea conocido antes de ejecutar el programa.
+]
+
 Esta diferencia es clave. En `Python`, muchas verificaciones ocurren mientras el programa corre. En `C`, muchas verificaciones ocurren antes, durante la compilación.
 
 Por eso se dice que `Python` usa tipado dinámico, mientras que C usa tipado estático.

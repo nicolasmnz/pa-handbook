@@ -5,6 +5,11 @@
 #let chapter = rgb("000")
 #let soft-blue = rgb("EAF3FA")
 
+#let warning-red = rgb("8F2D2D")
+#let warning-fill = rgb("F7EAEA")
+#let advice-green = rgb("2F7D5C")
+#let advice-fill = rgb("EAF7F0")
+
 
 // Función para cambiar el color de un SVG (adaptada para Lucide/currentColor)
 #let colored-svg(path, color) = {
@@ -110,6 +115,98 @@
   ),
   contenido,
 )
+
+#let advertencia(title: "Advertencia", icon: "/assets/triangle-alert.svg", content) = block(
+  width: 100%,
+  fill: warning-fill,
+  stroke: 0.8pt + warning-red,
+  radius: 3pt,
+  inset: 0.35cm,
+)[
+  #grid(
+    columns: (auto, 1fr),
+    gutter: 0.25cm,
+    align: horizon,
+
+    box(
+      width: 1.2em,
+      height: 1.2em,
+    )[
+      #colored-svg(icon, warning-red)
+    ],
+
+    text(
+      size: 9.2pt,
+      weight: "bold",
+      fill: warning-red,
+      font: "Linux Biolinum O",
+    )[
+      #title
+    ],
+  )
+
+  #v(0.25cm)
+
+  #set par(
+    justify: false,
+    leading: 0.8em,
+    spacing: 0.6em,
+  )
+
+  #text(
+    size: 8.8pt,
+    font: "Linux Biolinum O",
+    fill: luma(65),
+  )[
+    #content
+  ]
+]
+
+#let advice-box(title: [Consejo], icon: "/assets/lightbulb.svg", content) = block(
+  width: 100%,
+  fill: advice-fill,
+  stroke: 0.8pt + advice-green,
+  radius: 3pt,
+  inset: 0.35cm,
+)[
+  #grid(
+    columns: (auto, 1fr),
+    gutter: 0.25cm,
+    align: horizon,
+
+    box(
+      width: 1.2em,
+      height: 1.2em,
+    )[
+      #colored-svg(icon, advice-green)
+    ],
+
+    text(
+      size: 9.2pt,
+      weight: "bold",
+      fill: advice-green,
+      font: "Linux Biolinum O",
+    )[
+      #title
+    ],
+  )
+
+  #v(0.25cm)
+
+  #set par(
+    justify: false,
+    leading: 0.85em,
+    spacing: 0.65em,
+  )
+
+  #text(
+    size: 8.8pt,
+    font: "Linux Biolinum O",
+    fill: luma(65),
+  )[
+    #content
+  ]
+]
 
 #let tabla-estilo(columns: 2, ..cells) = {
   show table.cell.where(y: 0): set text(

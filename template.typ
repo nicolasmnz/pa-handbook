@@ -24,9 +24,6 @@
 #let chapter = rgb("000")
 #let soft-blue = rgb("EAF3FA")
 
-#let warning-red = rgb("8F2D2D")
-#let warning-fill = rgb("F7EAEA")
-
 // Función principal que envuelve a todo el libro
 #let libro(
   title: "Apunte de Programación Avanzada",
@@ -332,48 +329,3 @@
   pagebreak()
 }
 
-#let advertencia(title: "Advertencia", icon: "/assets/triangle-alert.svg", content) = block(
-  width: 100%,
-  fill: warning-fill,
-  stroke: 0.8pt + warning-red,
-  radius: 3pt,
-  inset: 0.35cm,
-)[
-  #grid(
-    columns: (auto, 1fr),
-    gutter: 0.25cm,
-    align: horizon,
-
-    box(
-      width: 1.2em,
-      height: 1.2em,
-    )[
-      #colored-svg(icon, warning-red)
-    ],
-
-    text(
-      size: 9.2pt,
-      weight: "bold",
-      fill: warning-red,
-      font: "Linux Biolinum O",
-    )[
-      #title
-    ],
-  )
-
-  #v(0.25cm)
-
-  #set par(
-    justify: false,
-    leading: 0.8em,
-    spacing: 0.6em,
-  )
-
-  #text(
-    size: 8.8pt,
-    font: "Linux Biolinum O",
-    fill: luma(65),
-  )[
-    #content
-  ]
-]
