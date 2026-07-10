@@ -1,4 +1,4 @@
-#import "/template.typ": margin-note
+#import "/template.typ": destacar, margin-note
 #import "/utils.typ": advertencia, advice-box, ide, tabla-estilo, terminal
 
 == Sintaxis, Tipos Estáticos y Operadores
@@ -307,13 +307,15 @@ Si necesitas imprimir múltiples variables en una misma línea, simplemente aña
 
 `C` comparte muchos de los símbolos que representan a los operadores de `Python`. Aunque existen algunos operadores que probablemente no conoces como operadores de bits, el operador condicional (ternario) o los de incremento/decremento.
 
-+ *Operadores aritméticos*: `C` respeta los niveles de precedencia y asociatividad dictados por el cuerpo de los números reales, al igual que `Python`.
++ *Operadores aritméticos*:
+
+  `C` respeta los niveles de precedencia y asociatividad dictados por el cuerpo de los números reales, al igual que `Python`.
 
   #margin-note[
     La suma y resta también operan con direcciones de memoria (aritmética de punteros), concepto clave que estudiaremos más adelante.
   ]
   #tabla-estilo(
-    columns: (0.45fr, 1.65fr, 0.75fr),
+    columns: (0.50fr, 1.65fr, 0.70fr),
     [Operador],
     [Significado],
     [Ejemplo],
@@ -347,7 +349,7 @@ Si necesitas imprimir múltiples variables en una misma línea, simplemente aña
   #advertencia(title: "Advertencia: división entera")[
 
     En `C`, si ambos operandos son enteros, la división también será entera.
-    ```C
+    ```c
       int a = 10;
       int b = 3;
 
@@ -357,18 +359,258 @@ Si necesitas imprimir múltiples variables en una misma línea, simplemente aña
     Aunque resultado sea `double`, primero se calcula `a / b` como división entera. Por eso el valor será 3.0, no 3.333... .
     #v(0.4em)
     Para obtener decimales, al menos uno de los operandos debe ser real:
-    ```C
+    ```c
       double resultado = (double)a / b;
     ```
   ]
+  #v(9em)
 + *Operadores de asignación*:
+
+  El operador de asignación básico en `C` es `=`. Este operador permite guardar el valor de una expresión dentro de una variable.
+  #ide(nombre: "assignment.c")[
+    ```c
+    #include <stdio.h>
+
+    int main (){
+      int edad = 20;
+
+      edad = 21;
+
+      return 0;
+    }
+    ```
+  ]
+
+  En la primera línea, la variable `edad` se declara e inicializa con el valor 20. En la segunda línea, el valor anterior se reemplaza por 21.
+
+  Además del operador básico (`=`), `C` cuenta con operadores de asignación compuestos, que permiten abreviar operaciones comunes.
+  #tabla-estilo(
+    columns: (1fr, 1fr),
+    [Forma abreviada],
+    [Equivalente],
+    [`x += 1`],
+    [`x = x + 1`],
+    [`x -= 1`],
+    [`x = x - 1`],
+    [`x *= 2`],
+    [`x = x * 2`],
+    [`x /= 2`],
+    [`x = x / 2`],
+    [`x %= 2`],
+    [`x = x % 2`],
+  )
+
+  Como la asignación en `C` es una expresión, también es posible encadenar asignaciones:
+  #ide(nombre: "multiple-assignments.c")[
+    ```c
+    #include <stdio.h>
+
+    int main() {
+      int a, b; //puedes declarar varias variables al mismo tiempo
+
+      a = b = 1;
+
+      return 0;
+    }
+    ```
+  ]
+  El operador (`=`) es asociativo por la derecha, así que las asignaciones se ejecutan de derecha a izquierda. Entonces, al ejecutar este programa, primero se procesa `b = 1` (el valor asignado a `b` es `1`), por lo que ese es el valor que finalmente se le asigna también a `a`.
+
+  #advertencia()[
+    Aunque las asignaciones múltiples son válidas en `C`, no siempre son la opción más clara.
+
+    Si el objetivo es inicializar dos variables con el mismo valor, muchas veces es más legible escribir:
+    #v(1em)
+    ```c
+        int a = 1;
+        int b = 1;
+    ```
+    #v(1em)
+    La claridad suele ser más importante que ahorrar una línea de código.
+  ]
 
 + *Operador de tamaño*:
 
+  En `C`, el operador `sizeof` permite conocer cuántos bytes ocupa un tipo de dato o una variable en memoria.
+
+  A diferencia de `Python`, donde normalmente no necesitamos pensar en el tamaño exacto de los datos, en `C` esta información es importante porque los tipos están directamente relacionados con la representación en memoria.
+  #margin-note[
+    #v(14em)
+    El resultado de `sizeof` tiene tipo `size_t`.
+
+    Para imprimirlo con `printf`, se recomienda usar el marcador `%zu`.
+  ]
+  #ide(nombre: "size.c")[
+    ```c
+    #include <stdio.h>
+
+    int main() {
+      int edad = 20;
+      char letra = 'a';
+
+      printf("edad ocupa %zu bytes\n", sizeof(edad));
+      printf("letra ocupa %zu bytes\n", sizeof(letra));
+      printf("un char ocupa %zu bytes\n", sizeof(char));
+      printf("un int ocupa %zu bytes\n", sizeof(int));
+
+      return 0;
+    }
+    ```
+  ]
+  #terminal(
+    ("gcc size.c -o size", "./size"),
+    salida: ("edad ocupa 4 bytes", "letra ocupa 1 bytes", "un char ocupa 1 bytes", "un int ocupa 4 bytes"),
+  )
+  #margin-note[
+    #v(-12em)
+    El tamaño exacto puede variar según la arquitectura y el compilador, pero el tamaño de `char` siempre es 1 byte en `C`.
+  ]
+  #advertencia()[
+    No confundas una variable de tipo `char` con un literal de carácter.
+    #v(1em)
+    ```c
+    char letra = 'a';
+
+    sizeof(letra); // tamaño de una variable char
+    sizeof('a');   // tamaño de un literal de carácter
+    ```
+    #v(1em)
+    En `C`, los literales de carácter como `'a'` tienen tipo `int`, por lo que `sizeof('a')` suele coincidir con `sizeof(int)`.
+  ]
+  #destacar[
+    `sizeof` no mide el “valor” guardado, sino el espacio que ocupa su tipo en memoria.
+
+    Por lo que, `sizeof(1)` es igual a `sizeof(1000)`, pues ambos son enteros, así que ocupan el mismo espacio.
+  ]
 + *Operadores de incremento/decremento*:
+
+  En `Python`, si quieres sumarle 1 a una variable, estás obligado a escribir `x += 1`. `C` incluye un atajo heredado de los lenguajes de bajo nivel: el operador `++` para incrementar en uno, y `--` para decrementar en uno.
+
+  Los operadores de incremento y decremento pueden ir delante de una variable (forma prefija) o detrás (forma postfija), en ambos casos alteran en una unidad el valor de la variable.
+
+  #ide(nombre: "increment-decrement-operator.c")[
+    ```c
+    #include <stdio.h>
+
+    int main() {
+      int a = 0;
+      int i = 1;
+      // ...
+    }
+    ```
+  ]
+  #margin-note[
+    El nombre de *`C++`* viene de este operador.
+    Es un `C` incrementado o mejorado, pues es un lenguiaje orientado a objetos. "Un `C` con clases".
+  ]
+  #tabla-estilo(
+    columns: (0.6fr, 0.8fr, 1.6fr),
+    [Forma],
+    [Ejemplo],
+    [Explicación],
+    [Prefijo],
+    [`a = ++i`],
+    [Tanto `a` como `i` acaban valiendo 2.
+
+      Primero se asigna a `i` su valor actual incrementado en una unidad y después devuelve ese valor],
+
+    [Postfijo],
+    [`a = i++`],
+    [La variable `a` acaba valiendo 1 e `i` acaba valiendo 2.
+
+      Primero, se devuelve el valor de `i`, que se asigna a `a`, y después se incrementa `i`],
+  )
 
 + *Operador de conversión de tipos o _casting_*:
 
+  En `C`, el _casting_ permite convertir un valor de un tipo de dato a otro que sea *compatible*. Se escribe anteponiendo el tipo deseado entre paréntesis:
+
+  #block(
+    width: 100%,
+    fill: rgb("F8FAFC"),
+    stroke: 0.5pt + rgb("005587").lighten(60%),
+    radius: 3pt,
+    inset: 8pt,
+  )[
+    #set text(font: "DejaVu Sans Mono", size: 9pt)
+
+    (#text(fill: rgb("#d73948"))[tipo]) expresion
+  ]
+  Por ejemplo:
+  #ide(nombre: "casting.c")[
+    ```c
+    #include <stdio.h>
+
+    int main() {
+      int a = 5;
+
+      printf("%d\n", a);
+      printf("%f\n", (double) a);
+
+      return 0;
+    }
+    ```
+  ]
+  En la segunda impresión, `(double) a` convierte temporalmente el valor de `a` a `double`, por eso puede imprimirse con el marcador `%f`.
+  #terminal(
+    ("gcc casting.c -o casting", "./casting"),
+    salida: ("5", "5.000000"),
+  )
+  #advertencia(title: "Casting no cambia el tipo real de la variable")[
+    Hacer `(double) a` no transforma la variable `a `en una variable de tipo double.
+    ```c
+    int a = 5;
+
+    printf("%f\n", (double) a);
+    ```
+    El cast solo afecta el valor usado en esa operación puntual. Después de esa línea, a sigue siendo un `int`.
+  ]
+  #v(6em)
+  #advice-box(title: "Division entre enteros, resultado decimal")[
+    El casting es especialmente útil cuando queremos evitar errores producidos por la división entera.
+
+    #ide(nombre: "division-casting.c")[
+      ```c
+        #include <stdio.h>
+
+        int main() {
+        int a = 5;
+        int b = 2;
+
+        printf("%f\n", (double) a / b);
+
+        return 0;
+        }
+      ```
+    ]
+    #v(1em)
+    En este caso, `(double) a` convierte temporalmente el valor de `a` a `double`. Luego, como la operación involucra un valor real, la división ya no se realiza como división entera.
+    #v(0.8em)
+    Sin el cast:
+
+    ```
+    a / b
+    ```
+    el resultado sería 2.
+    #v(0.8em)
+    Con el cast:
+    ```c
+    (double) a / b
+    ```
+    el resultado será 2.500000.
+  ]
+  #advertencia(title: "El casting puede perder información")[
+    No todas las conversiones conservan toda la información.
+
+    Por ejemplo:
+    ```c
+    double nota = 5.9;
+    int nota_entera = (int) nota;
+    ```
+    En este caso, `nota_entera` guardará el valor 5. La parte decimal se pierde.
+
+    El cast no redondea: simplemente descarta la parte decimal al convertir desde un tipo real a un tipo entero.
+  ]
 + *Operador condicional (ternario)*:
 
 + *Operdaores de comparación*:
