@@ -416,7 +416,7 @@ Si necesitas imprimir múltiples variables en una misma línea, simplemente aña
   ]
   El operador (`=`) es asociativo por la derecha, así que las asignaciones se ejecutan de derecha a izquierda. Entonces, al ejecutar este programa, primero se procesa `b = 1` (el valor asignado a `b` es `1`), por lo que ese es el valor que finalmente se le asigna también a `a`.
 
-  #advertencia()[
+  #advice-box()[
     Aunque las asignaciones múltiples son válidas en `C`, no siempre son la opción más clara.
 
     Si el objetivo es inicializar dos variables con el mismo valor, muchas veces es más legible escribir:
@@ -591,31 +591,116 @@ Si necesitas imprimir múltiples variables en una misma línea, simplemente aña
     ```
     a / b
     ```
-    el resultado sería 2.
+    el resultado sería `2`.
     #v(0.8em)
     Con el cast:
     ```c
     (double) a / b
     ```
-    el resultado será 2.500000.
+    el resultado será `2.500000` .
   ]
   #advertencia(title: "El casting puede perder información")[
     No todas las conversiones conservan toda la información.
-
+    #v(0.5em)
     Por ejemplo:
     ```c
     double nota = 5.9;
     int nota_entera = (int) nota;
     ```
+    #v(1em)
     En este caso, `nota_entera` guardará el valor 5. La parte decimal se pierde.
-
+    #v(0.5em)
     El cast no redondea: simplemente descarta la parte decimal al convertir desde un tipo real a un tipo entero.
   ]
-+ *Operador condicional (ternario)*:
 
-+ *Operdaores de comparación*:
+  #v(13em)
 
++ *Operadores de comparación*:
+
+  Los operadores de comparación permiten comparar dos valores. El resultado de una comparación en `C` se interpreta como verdadero o falso.
+
+  #tabla-estilo(
+    columns: (0.6fr, 1.4fr, 1fr),
+    [Operador],
+    [Significado],
+    [Ejemplo],
+    [==],
+    [Igual que],
+    [a == b],
+    [!=],
+    [Distinto de],
+    [a != b],
+    [<],
+    [Menor que],
+    [a < b],
+    [>],
+    [Mayor que],
+    [a > b],
+    [<=],
+    [Menor o igual que],
+    [a <= b],
+    [>=],
+    [Mayor o igual que],
+    [a >= b],
+  )
+  #v(1em)
+  En C, una comparación verdadera produce el valor 1, mientras que una comparación falsa produce el valor 0.
+  #v(1em)
+  #ide(nombre: "comparison.c")[
+    ```c
+      #include <stdio.h>
+
+      int main() {
+      int a = 10;
+      int b = 3;
+
+      printf("%d\n", a > b);
+      printf("%d\n", a == b);
+      printf("%d\n", a != b);
+
+      return 0;
+      }
+    ```
+  ]
+
+  #terminal(
+    ("gcc -Wall -Wextra comparison.c -o comparison", "./comparison"),
+    salida: ("1", "0", "1"),
+  )
+
+  Esto será especialmente importante cuando estudiemos condicionales, ya que una instrucción como `if` necesita evaluar si una condición es verdadera o falsa.
+
+  #advertencia(title: "= no es lo mismo que ==")[
+    El operador = se usa para asignar un valor.
+    ```c
+      int x = 5;
+    ```
+    El operador `==` se usa para comparar dos valores.
+    ```
+      x == 5
+    ```
+    Esta diferencia es clave. Escribir `=` cuando querías escribir `==` puede producir errores difíciles de detectar, especialmente dentro de condicionales.
+  ]
+
+  #advertencia(title: "C no interpreta comparaciones encadenadas como Python")[
+    En `Python`, es común escribir expresiones como:
+    ```python
+      0 < x < 10
+    ```
+    En `C`, esa expresión no significa lo mismo. Si escribes:
+    ```c
+      0 < x < 10
+    ```
+    `C` primero evalúa 0 < x, lo que produce 0 o 1. Luego compara ese resultado con 10.
+
+    Por eso, en C debes escribir la condición completa usando operadores lógicos:
+    ```c
+      0 < x && x < 10
+    ```
+  ]
 + *Operadores lógicos* :
+
++ *Operador condicional (ternario)*:
 ==== Condicionales
 
 ==== Entrada de datos

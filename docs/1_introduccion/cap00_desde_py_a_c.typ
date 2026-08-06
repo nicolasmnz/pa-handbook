@@ -194,8 +194,6 @@ Esto se nota en los tipos, en la compilación, en el manejo de arreglos, en el u
 
 Por eso, aprender `C` después de `Python`, no debe verse como un paso atrás, sino que estás pasando de únicamente  expresar las soluciones en `Python` a entender como se representan en la arquitectura del procesador.
 
-#pagebreak()
-
 #margin-note[
   #v(10em)
   La gestión automática de `Python` la realiza un componente del entorno de ejecución llamado *Garbage Collector* (Recolector de Basura). En `C`, no hay recolector: el responsable de limpiar la memoria eres tú
